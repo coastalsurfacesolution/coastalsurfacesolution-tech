@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Coastal Surface Solutions LLC | Softwash · Pressure Wash · Epoxy Floors · South Florida</title>
+<link href="https://fonts.googleapis.com/css2?family=Impact&family=Barlow:wght@400;500;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --teal:        #1a9e8f;
+    --teal-dark:   #0f6e62;
+    --teal-deep:   #0b524a;
+    --navy:        #0b2545;
+    --navy-mid:    #0d2d55;
+    --sky:         #4eb8d4;
+    --white:       #ffffff;
+    --offwhite:    #f0f8f9;
+    --text-dark:   #0b2545;
+    --text-mid:    #1a4a3a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,37,69,0.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    border-bottom: 2px solid var(--teal);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 900; letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--sky); }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    color: var(--white); text-decoration: none;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sky); }
+  .nav-cta {
+    background: var(--teal); color: var(--white) !important;
+    padding: 0.45rem 1.2rem; border-radius: 4px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--teal-dark) !important; color: var(--white) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--teal);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding-top: 64px;
+  }
+  .hero-waves {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 220px; overflow: hidden;
+  }
+  .wave {
+    position: absolute; bottom: 0; left: -10%; width: 120%;
+    border-radius: 50% 50% 0 0;
+  }
+  .wave1 { height: 130px; background: rgba(11,37,69,0.18); animation: waveAnim 6s ease-in-out infinite alternate; }
+  .wave2 { height: 90px;  background: rgba(11,37,69,0.28); animation: waveAnim 8s ease-in-out infinite alternate-reverse; }
+  .wave3 { height: 55px;  background: var(--navy);          animation: waveAnim 5s ease-in-out infinite alternate; }
+  @keyframes waveAnim {
+    0%   { transform: translateX(-4%); }
+    100% { transform: translateX(4%); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 2rem 1rem 140px;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem; letter-spacing: 4px; font-weight: 600;
+    color: var(--teal-deep); text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 900; letter-spacing: 6px;
+    color: var(--white); line-height: 0.92;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  }
+  .hero-divider {
+    width: 420px; max-width: 90vw;
+    margin: 1.2rem auto;
+  }
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 700; letter-spacing: 8px;
+    color: var(--navy); line-height: 1.1;
+    margin-bottom: 1.6rem;
+  }
+  .hero-tagbar {
+    display: inline-flex; gap: 0;
+    background: var(--navy);
+    border-radius: 4px; overflow: hidden;
+    margin-bottom: 2.2rem;
+  }
+  .hero-tagbar span {
+    padding: 0.55rem 1.2rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 2.5px;
+    color: var(--sky); text-transform: uppercase;
+  }
+  .hero-tagbar .sep { color: var(--teal); padding: 0.55rem 0; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 4px;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--navy-mid); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    padding: 0.85rem 2rem; border-radius: 4px;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; text-decoration: none;
+    border: 2px solid var(--navy);
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--navy); color: var(--white); transform: translateY(-2px); }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--navy);
+    padding: 1.2rem 2rem;
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    color: var(--sky); font-size: 0.82rem; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .trust-item svg { flex-shrink: 0; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 0.75rem; letter-spacing: 3px; font-weight: 700;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900; letter-spacing: 2px;
+    color: var(--navy); line-height: 1.05; margin-bottom: 1rem;
+  }
+  .section-title.light { color: var(--white); }
+  .section-lead {
+    font-size: 1.05rem; color: #3a5a70; max-width: 600px;
+    line-height: 1.7; margin-bottom: 2.5rem;
+  }
+  .section-lead.light { color: rgba(255,255,255,0.82); }
+
+  /* ── SERVICES ── */
+  #services { background: var(--offwhite); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    border-top: 4px solid var(--teal);
+    box-shadow: 0 2px 16px rgba(11,37,69,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(11,37,69,0.13); }
+  .service-card-img {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .sc-softwash  { background: linear-gradient(135deg, #1a9e8f 0%, #4eb8d4 100%); }
+  .sc-pressure  { background: linear-gradient(135deg, #0b2545 0%, #1a9e8f 100%); }
+  .sc-epoxy     { background: linear-gradient(135deg, #0f6e62 0%, #0b2545 100%); }
+  .sc-roof      { background: linear-gradient(135deg, #4eb8d4 0%, #0b2545 100%); }
+  .sc-concrete  { background: linear-gradient(135deg, #1a9e8f 0%, #0b2545 100%); }
+  .sc-deck      { background: linear-gradient(135deg, #0b524a 0%, #4eb8d4 100%); }
+  .service-card-body { padding: 1.4rem 1.5rem 1.8rem; }
+  .service-card-body h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 900; letter-spacing: 1px;
+    color: var(--navy); margin-bottom: 0.5rem;
+  }
+  .service-card-body p { font-size: 0.92rem; color: #4a6070; line-height: 1.65; }
+  .service-tag {
+    display: inline-block; margin-top: 1rem;
+    background: var(--teal); color: var(--white);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 3px;
+  }
+  .service-tag.navy { background: var(--navy); }
+
+  /* ── WHY US ── */
+  #why { background: var(--teal); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem; margin-top: 1rem;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; padding: 1.8rem 1.5rem;
+    text-align: center;
+    transition: background 0.2s;
+  }
+  .why-card:hover { background: rgba(255,255,255,0.2); }
+  .why-icon { font-size: 2.4rem; margin-bottom: 0.8rem; }
+  .why-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem; font-weight: 900; letter-spacing: 1px;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .why-card p { font-size: 0.88rem; color: rgba(255,255,255,0.82); line-height: 1.6; }
+
+  /* ── WHO WE SERVE ── */
+  #serve { background: var(--navy); }
+  .serve-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem; margin-top: 0.5rem;
+  }
+  .serve-card {
+    border: 1.5px solid rgba(78,184,212,0.3);
+    border-radius: 8px; padding: 1.6rem 1.2rem;
+    text-align: center;
+    background: rgba(78,184,212,0.05);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .serve-card:hover { border-color: var(--sky); background: rgba(78,184,212,0.12); }
+  .serve-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+  .serve-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 900; letter-spacing: 1px;
+    color: var(--sky); margin-bottom: 0.4rem;
+  }
+  .serve-card p { font-size: 0.83rem; color: rgba(255,255,255,0.65); line-height: 1.55; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--offwhite); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0; position: relative; margin-top: 0.5rem;
+  }
+  .process-step {
+    padding: 2rem 1.5rem; text-align: center; position: relative;
+  }
+  .step-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 4rem; font-weight: 900;
+    color: var(--teal); opacity: 0.18; line-height: 1;
+    position: absolute; top: 1.2rem; left: 50%; transform: translateX(-50%);
+  }
+  .step-icon { font-size: 2rem; margin-bottom: 0.6rem; position: relative; z-index: 1; }
+  .process-step h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.15rem; font-weight: 900; letter-spacing: 1px;
+    color: var(--navy); margin-bottom: 0.4rem; position: relative; z-index: 1;
+  }
+  .process-step p { font-size: 0.85rem; color: #4a6070; line-height: 1.6; position: relative; z-index: 1; }
+
+  /* ── COVERAGE ── */
+  #coverage { background: var(--white); }
+  .coverage-counties {
+    display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 0.5rem;
+  }
+  .county-badge {
+    background: var(--teal); color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 2px;
+    padding: 0.6rem 1.4rem; border-radius: 4px; text-transform: uppercase;
+  }
+  .cities-list {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem;
+  }
+  .city-tag {
+    background: var(--offwhite); color: var(--navy);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 1px;
+    padding: 0.3rem 0.8rem; border-radius: 3px;
+    border: 1px solid rgba(11,37,69,0.1);
+  }
+
+  /* ── CTA ── */
+  #contact {
+    background: var(--navy);
+    text-align: center;
+    padding: 5rem 2rem;
+    position: relative; overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute; top: -60px; left: -10%; right: -10%;
+    height: 120px;
+    background: var(--white);
+    border-radius: 0 0 50% 50%;
+  }
+  .cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .cta-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900; letter-spacing: 3px;
+    color: var(--white); margin-bottom: 0.8rem;
+  }
+  .cta-title span { color: var(--sky); }
+  .cta-sub { font-size: 1rem; color: rgba(255,255,255,0.75); margin-bottom: 2rem; line-height: 1.6; }
+
+  .contact-form {
+    display: grid; gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+    text-align: left; margin-bottom: 1.5rem;
+  }
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(78,184,212,0.35);
+    border-radius: 4px; padding: 0.75rem 1rem;
+    color: var(--white); font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem; width: 100%;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .contact-form input::placeholder,
+  .contact-form select::placeholder,
+  .contact-form textarea::placeholder { color: rgba(255,255,255,0.45); }
+  .contact-form input:focus,
+  .contact-form select:focus,
+  .contact-form textarea:focus { border-color: var(--sky); }
+  .contact-form select option { background: var(--navy); }
+  .contact-form .full { grid-column: 1 / -1; }
+  .contact-form textarea { resize: vertical; min-height: 100px; }
+  .btn-submit {
+    grid-column: 1 / -1;
+    background: var(--teal); color: var(--white);
+    padding: 1rem 2rem; border-radius: 4px;
+    font-size: 1rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'Barlow', sans-serif;
+  }
+  .btn-submit:hover { background: var(--teal-dark); transform: translateY(-2px); }
+
+  .contact-alt { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+  .contact-alt a { color: var(--sky); text-decoration: none; font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050e1c;
+    padding: 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 900; letter-spacing: 3px;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .footer-logo span { color: var(--sky); }
+  .footer-tagline { font-size: 0.75rem; letter-spacing: 2px; color: var(--teal); text-transform: uppercase; margin-bottom: 1rem; }
+  .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+  .footer-links a { color: rgba(255,255,255,0.5); font-size: 0.8rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sky); }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .contact-form { grid-template-columns: 1fr; }
+    .contact-form .full { grid-column: 1; }
+    .trust-bar { gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">COASTAL <span>SURFACE</span> SOLUTIONS</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#serve">Who We Serve</a></li>
+    <li><a href="#coverage">Coverage</a></li>
+    <li><a href="#contact" class="nav-cta">Free Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">South Florida's Exterior Cleaning Specialists</p>
+    <h1 class="hero-title">COASTAL</h1>
+    <svg class="hero-divider" viewBox="0 0 420 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10,9 Q60,1 105,9 Q150,17 195,9 Q240,1 285,9 Q330,17 375,9 Q400,4 410,9" stroke="#0b2545" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <circle cx="80" cy="9" r="5" fill="#0b2545" opacity="0.5"/>
+      <circle cx="340" cy="9" r="5" fill="#0b2545" opacity="0.5"/>
+    </svg>
+    <h2 class="hero-sub">SURFACE<br>SOLUTIONS</h2>
+    <div class="hero-tagbar">
+      <span>Softwash</span>
+      <span class="sep">·</span>
+      <span>Pressure Wash</span>
+      <span class="sep">·</span>
+      <span>Epoxy Floors</span>
+      <span class="sep">·</span>
+      <span>South Florida</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-waves">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    Licensed &amp; Insured
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Same-Day &amp; Next-Day Available
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    Serving Miami-Dade, Broward &amp; Palm Beach
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    5-Star Rated Service
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-eyebrow">What We Do</p>
+    <h2 class="section-title">Complete Exterior &amp; Floor Solutions</h2>
+    <p class="section-lead">From roof to driveway — and garage to showroom floor — we restore every surface to its best using safe, proven methods built for South Florida's climate.</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-card-img sc-softwash">🏠</div>
+        <div class="service-card-body">
+          <h3>Soft Wash House Exterior</h3>
+          <p>Low-pressure, chemical-safe cleaning that removes mold, mildew, algae, and grime from stucco, siding, and painted surfaces without damaging finishes. South Florida humidity is no match.</p>
+          <span class="service-tag">Softwash</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-img sc-roof">🏚️</div>
+        <div class="service-card-body">
+          <h3>Roof Cleaning</h3>
+          <p>Safe, low-pressure roof treatment using the ARMA-approved softwash method. Eliminates black streaks, lichen, and moss that eat away at shingles and tile — extending roof life significantly.</p>
+          <span class="service-tag">Softwash</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-img sc-pressure">💧</div>
+        <div class="service-card-body">
+          <h3>Pressure Washing</h3>
+          <p>High-powered cleaning for surfaces that need it most. We blast away years of buildup from driveways, sidewalks, pool decks, retaining walls, and commercial concrete.</p>
+          <span class="service-tag navy">Pressure Wash</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-img sc-concrete">🛣️</div>
+        <div class="service-card-body">
+          <h3>Driveway &amp; Concrete Cleaning</h3>
+          <p>Surface cleaning with commercial-grade equipment restores oil stains, tire marks, and weather discoloration. Fast turnaround makes this ideal for pre-listing prep and HOA compliance.</p>
+          <span class="service-tag navy">Pressure Wash</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-img sc-deck">🪵</div>
+        <div class="service-card-body">
+          <h3>Deck &amp; Wood Surface Cleaning</h3>
+          <p>Careful low-to-medium pressure cleaning for wood, composite, and Trex decking. Removes algae, mold, and discoloration without splintering or lifting grain — prep for sealing included.</p>
+          <span class="service-tag">Softwash</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-img sc-epoxy">✨</div>
+        <div class="service-card-body">
+          <h3>Epoxy Floor Coatings</h3>
+          <p>Transform garage floors, warehouse spaces, and commercial interiors with professional-grade epoxy and polyaspartic coatings. Durable, seamless, and stunning — available in flake, solid, and metallic finishes.</p>
+          <span class="service-tag navy">Epoxy Floors</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <p class="section-eyebrow" style="color:rgba(255,255,255,0.6)">Why Coastal Surface Solutions</p>
+    <h2 class="section-title light">Built for South Florida.<br>Built for Speed.</h2>
+    <p class="section-lead light">Realtors, HOAs, and homeowners trust us because we show up, work fast, and deliver results that pass the toughest pre-listing and compliance inspections.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h3>Fast Turnaround</h3>
+        <p>Same-day and next-day scheduling available. We know a listing can't wait — we won't make you.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🛡️</div>
+        <h3>Surface-Safe Methods</h3>
+        <p>We match the right pressure and chemical to every surface. No shortcuts, no damage, no callbacks.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📍</div>
+        <h3>Local Experts</h3>
+        <p>We know South Florida's mold, algae, and humidity challenges better than any out-of-state franchise.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💼</div>
+        <h3>Realtor-Ready</h3>
+        <p>Professional invoicing, before-and-after photos, and fast docs — everything your MLS listing needs.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">✅</div>
+        <h3>HOA Compliance</h3>
+        <p>We understand HOA standards across Broward, Miami-Dade, and Palm Beach. We get it right the first time.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h3>Transparent Pricing</h3>
+        <p>Upfront quotes with no hidden fees. We explain every line item before we ever touch a surface.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section id="serve">
+  <div class="section-inner">
+    <p class="section-eyebrow">Who We Serve</p>
+    <h2 class="section-title light">The Right Fit for Every Client</h2>
+    <p class="section-lead light">Whether you're closing a deal or managing a community, we have a service package built for your timeline and budget.</p>
+    <div class="serve-grid">
+      <div class="serve-card">
+        <div class="serve-icon">🏡</div>
+        <h3>Realtors &amp; Agents</h3>
+        <p>Pre-listing clean-ups that maximize curb appeal and asking price. We coordinate directly with sellers.</p>
+      </div>
+      <div class="serve-card">
+        <div class="serve-icon">🏘️</div>
+        <h3>HOAs &amp; Property Managers</h3>
+        <p>Scheduled maintenance and compliance cleaning for entire communities, on your timeline.</p>
+      </div>
+      <div class="serve-card">
+        <div class="serve-icon">🏠</div>
+        <h3>Homeowners</h3>
+        <p>Routine maintenance, one-time deep cleans, and floor upgrades that protect your biggest investment.</p>
+      </div>
+      <div class="serve-card">
+        <div class="serve-icon">🏢</div>
+        <h3>Commercial Properties</h3>
+        <p>Strip malls, office buildings, and warehouses — we keep your property looking its best for tenants.</p>
+      </div>
+      <div class="serve-card">
+        <div class="serve-icon">🏗️</div>
+        <h3>New Construction</h3>
+        <p>Post-construction cleanup and epoxy floor finishing to get your space ready for move-in day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <p class="section-eyebrow">How It Works</p>
+    <h2 class="section-title">From Quote to Spotless in 4 Steps</h2>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-icon">📋</div>
+        <h3>Request a Quote</h3>
+        <p>Fill out our quick form or call us. We'll ask about your surfaces, timeline, and what you need done.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-icon">💵</div>
+        <h3>Get Your Price</h3>
+        <p>We send a clear, upfront quote — no surprises, no hidden add-ons. Approve online in seconds.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-icon">🚛</div>
+        <h3>We Show Up &amp; Work</h3>
+        <p>Our crew arrives on time, ready to go. We handle everything and clean up before we leave.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-icon">🌟</div>
+        <h3>You're Impressed</h3>
+        <p>Before-and-after photos, a final walkthrough, and an invoice ready to go. You're done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section id="coverage">
+  <div class="section-inner">
+    <p class="section-eyebrow">Service Area</p>
+    <h2 class="section-title">Proudly Serving South Florida</h2>
+    <p class="section-lead">We cover three counties across South Florida — reach out even if you don't see your city listed.</p>
+    <div class="coverage-counties">
+      <div class="county-badge">Miami-Dade County</div>
+      <div class="county-badge">Broward County</div>
+      <div class="county-badge">Palm Beach County</div>
+    </div>
+    <div class="cities-list">
+      <span class="city-tag">Miami</span>
+      <span class="city-tag">Coral Gables</span>
+      <span class="city-tag">Doral</span>
+      <span class="city-tag">Hialeah</span>
+      <span class="city-tag">Homestead</span>
+      <span class="city-tag">Kendall</span>
+      <span class="city-tag">Fort Lauderdale</span>
+      <span class="city-tag">Hollywood</span>
+      <span class="city-tag">Pembroke Pines</span>
+      <span class="city-tag">Miramar</span>
+      <span class="city-tag">Weston</span>
+      <span class="city-tag">Coral Springs</span>
+      <span class="city-tag">Davie</span>
+      <span class="city-tag">Plantation</span>
+      <span class="city-tag">Sunrise</span>
+      <span class="city-tag">Boca Raton</span>
+      <span class="city-tag">Boynton Beach</span>
+      <span class="city-tag">Delray Beach</span>
+      <span class="city-tag">West Palm Beach</span>
+      <span class="city-tag">Wellington</span>
+      <span class="city-tag">Lake Worth</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section id="contact">
+  <div class="cta-inner">
+    <h2 class="cta-title">Ready for a <span>Spotless</span> Property?</h2>
+    <p class="cta-sub">Get your free, no-obligation quote today. Fast response, honest pricing, and service that speaks for itself.</p>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <input type="text" placeholder="Your Name" required/>
+      <input type="tel" placeholder="Phone Number" required/>
+      <input type="email" placeholder="Email Address" class="full" required/>
+      <select class="full">
+        <option value="" disabled selected>Service Needed</option>
+        <option>Soft Wash – House Exterior</option>
+        <option>Roof Cleaning</option>
+        <option>Pressure Washing – Driveway / Concrete</option>
+        <option>Deck / Wood Surface Cleaning</option>
+        <option>Epoxy Floor Coating</option>
+        <option>Multiple Services</option>
+      </select>
+      <textarea class="full" placeholder="Tell us about your property and timeline..."></textarea>
+      <button type="submit" class="btn-submit">Request My Free Quote →</button>
+    </form>
+    <p class="contact-alt">Prefer to call? Reach us at <a href="tel:+19545550100">(954) 555-0100</a> — we answer fast.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">COASTAL <span>SURFACE</span> SOLUTIONS <span style="color:rgba(255,255,255,0.4);font-size:0.8em">LLC</span></div>
+  <div class="footer-tagline">Softwash · Pressure Wash · Epoxy Floors · South Florida</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#serve">Who We Serve</a>
+    <a href="#coverage">Coverage</a>
+    <a href="#contact">Get a Quote</a>
+  </div>
+  <p class="footer-copy">© 2026 Coastal Surface Solutions LLC · South Florida · All rights reserved.</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '✓ Quote Request Sent! We\'ll be in touch shortly.';
+    btn.style.background = '#0f6e62';
+    btn.disabled = true;
+  }
+
+  // Smooth scroll offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 64;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
